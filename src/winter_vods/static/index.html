@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Winter VODs</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/css/flag-icons.min.css">
+<style>
+  :root {
+    --bg: #f7f7f5; --surface: #ffffff; --text: #16181d; --muted: #6b7280; --faint: #9ca3af;
+    --line: #e7e7e4; --chip: #efefec; --chip-on: #16181d; --chip-on-text: #fff;
+    --ard: #0b3d91; --zdf: #f07c00; --ok: #16a34a; --radius: 14px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0d0e11; --surface: #15171c; --text: #eceef2; --muted: #9aa1ad; --faint: #6b7280;
+      --line: #23262d; --chip: #1c1f25; --chip-on: #eceef2; --chip-on-text: #0d0e11;
+      --ard: #3d6fd1; --zdf: #f08a1c;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font: 15px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Inter, sans-serif;
+         -webkit-font-smoothing: antialiased; }
+  main { max-width: 1120px; margin: 0 auto; padding: 32px 20px 80px; }
+  button, select { font: inherit; color: inherit; }
+
+  /* header */
+  header { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .brand { font-weight: 700; font-size: 20px; letter-spacing: -0.02em; display: flex; align-items: center; gap: 10px; }
+  .brand svg { width: 26px; height: 26px; }
+  .season { appearance: none; border: 1px solid var(--line); background: var(--surface); border-radius: 999px;
+            padding: 6px 34px 6px 14px; font-weight: 600; cursor: pointer;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%239ca3af' stroke-width='3'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+            background-repeat: no-repeat; background-position: right 12px center; }
+  .spacer { flex: 1; }
+  .meta { color: var(--faint); font-size: 13px; }
+  .lang { display: flex; background: var(--chip); border-radius: 999px; padding: 3px; }
+  .lang button { border: 0; background: none; border-radius: 999px; padding: 4px 10px; font-size: 12px; font-weight: 600;
+                 color: var(--muted); cursor: pointer; }
+  .lang button[aria-pressed="true"] { background: var(--surface); color: var(--text); box-shadow: 0 1px 2px rgba(0,0,0,.12); }
+  .icon-btn { border: 1px solid var(--line); background: var(--surface); border-radius: 999px; width: 34px; height: 34px;
+              display: grid; place-items: center; cursor: pointer; }
+  .icon-btn svg { width: 16px; height: 16px; }
+  .icon-btn.spin svg { animation: spin 1s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* filters */
+  .filters { display: flex; gap: 8px; flex-wrap: wrap; margin: 22px 0 6px; }
+  .chip { border: 0; background: var(--chip); border-radius: 999px; padding: 6px 14px; font-size: 13px; font-weight: 500;
+          cursor: pointer; transition: background .15s, color .15s; }
+  .chip[aria-pressed="true"] { background: var(--chip-on); color: var(--chip-on-text); }
+  .sep { width: 1px; background: var(--line); margin: 4px 4px; }
+  .errors { color: #dc2626; font-size: 13px; margin-top: 10px; }
+
+  /* events */
+  .event { margin-top: 40px; }
+  .event-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
+  .event-head h2 { margin: 0; font-size: 22px; letter-spacing: -0.02em; display: flex; align-items: center; gap: 10px; }
+  .event-head h2 .fi { width: 26px; height: 19.5px; line-height: 1; border-radius: 4px; flex: none;
+                       box-shadow: 0 0 0 1px rgba(0,0,0,.08); background-size: cover; }
+  .event-head span { color: var(--muted); font-size: 14px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 22px 18px; }
+
+  /* cards */
+  .card { display: flex; flex-direction: column; gap: 10px; transition: opacity .2s; }
+  .card.watched { opacity: .55; }
+  .thumb { position: relative; aspect-ratio: 16 / 9; border-radius: var(--radius); overflow: hidden; display: block;
+           background: var(--chip); isolation: isolate; }
+  .art { position: absolute; inset: 0; filter: blur(4px) saturate(1.2); transform: scale(1.12);
+         transition: transform .5s ease, filter .5s ease; }
+  .art svg { width: 100%; height: 100%; display: block; }
+  a.thumb:hover .art { transform: scale(1.22); filter: blur(3px) saturate(1.25); }
+  .thumb::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.22), transparent 40%); }
+  .thumb.none .art { filter: blur(6px) grayscale(.85) brightness(1.05); }
+  .thumb.none::after { background: rgba(255,255,255,.08); }
+  @media (prefers-color-scheme: dark) { .thumb.none .art { filter: blur(6px) grayscale(.85) brightness(.55); } }
+  .badge { position: absolute; z-index: 1; font-size: 11px; font-weight: 700; letter-spacing: .04em; color: #fff;
+           padding: 3px 8px; border-radius: 6px; }
+  .badge.ch { top: 10px; left: 10px; }
+  .badge.ARD { background: var(--ard); } .badge.ZDF { background: var(--zdf); }
+  .badge.dur { bottom: 10px; right: 10px; background: rgba(0,0,0,.55); backdrop-filter: blur(6px); font-weight: 600; }
+  .badge.seen { top: 10px; right: 10px; background: var(--ok); }
+  .badge.missing { bottom: 10px; left: 10px; background: rgba(0,0,0,.45); backdrop-filter: blur(6px); font-weight: 500; letter-spacing: 0; }
+  .play { position: absolute; z-index: 1; inset: 0; margin: auto; width: 52px; height: 52px; border-radius: 50%;
+          background: rgba(255,255,255,.9); display: grid; place-items: center; opacity: 0; transform: scale(.85);
+          transition: opacity .2s, transform .2s; box-shadow: 0 8px 24px rgba(0,0,0,.25); }
+  .play svg { width: 20px; height: 20px; margin-left: 3px; fill: #111; }
+  a.thumb:hover .play, a.thumb:focus-visible .play { opacity: 1; transform: scale(1); }
+
+  .info { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; align-items: start; padding: 0 2px; }
+  .info h3 { margin: 0; font-size: 15px; font-weight: 600; letter-spacing: -0.01em; }
+  .sub { grid-column: 1; margin: 0; color: var(--muted); font-size: 13px; }
+  .sub a { color: inherit; }
+  .title { grid-column: 1 / -1; margin: 4px 0 0; color: var(--faint); font-size: 12px; display: none; }
+  body.show-titles .title { display: block; }
+  .watch { grid-row: 1 / 3; grid-column: 2; border: 1px solid var(--line); background: transparent; border-radius: 999px;
+           width: 30px; height: 30px; display: grid; place-items: center; cursor: pointer; color: var(--faint); }
+  .watch svg { width: 15px; height: 15px; }
+  .watch[aria-pressed="true"] { background: var(--ok); border-color: var(--ok); color: #fff; }
+
+  .empty { padding: 80px 0; color: var(--muted); text-align: center; }
+  @media (max-width: 560px) { main { padding: 20px 16px 60px; } .grid { grid-template-columns: 1fr; } .sep { display: none; } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg>
+      Winter VODs
+    </div>
+    <select id="season" class="season" data-i18n-aria="season"></select>
+    <div class="spacer"></div>
+    <div class="meta" id="meta"></div>
+    <div class="lang" id="lang" role="group" aria-label="Language / Sprache">
+      <button data-lang="de">DE</button><button data-lang="en">EN</button>
+    </div>
+    <button class="icon-btn" id="refresh" data-i18n-title="refresh">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+    </button>
+  </header>
+
+  <div class="filters">
+    <button class="chip" data-cat="" data-i18n="all"></button>
+    <button class="chip" data-cat="SM" data-i18n="SM"></button>
+    <button class="chip" data-cat="SW" data-i18n="SW"></button>
+    <button class="chip" data-cat="MX" data-i18n="MX"></button>
+    <span class="sep"></span>
+    <button class="chip" data-toggle="onlyVod" data-i18n="onlyVod"></button>
+    <button class="chip" data-toggle="hideWatched" data-i18n="hideWatched"></button>
+    <button class="chip" data-toggle="showTitles" data-i18n="showTitles" data-i18n-title="titlesHint"></button>
+  </div>
+  <div class="errors" id="errors"></div>
+  <div id="list"></div>
+</main>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const store = {
+  get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} },
+};
+let data = { races: [] };
+const watched = new Set(store.get("watched", []));
+const prefs = { cat: "", onlyVod: false, hideWatched: false, showTitles: false, ...store.get("prefs", {}) };
+
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+
+/* ---------- i18n: German or English, from the browser's language list ---------- */
+const STRINGS = {
+  en: {
+    all: "All", SM: "Men", SW: "Women", MX: "Mixed", onlyVod: "Available", hideWatched: "Unwatched", showTitles: "Titles",
+    titlesHint: "Broadcaster titles of full re-lives are usually spoiler-free, but not guaranteed",
+    season: "Season", refresh: "Refresh", refreshing: "Refreshing…", updated: "Updated {0}",
+    noVod: "No re-live found", watched: "Watched", markWatched: "Mark watched", markUnwatched: "Mark unwatched",
+    alsoOn: "also on {0}", watchOn: "Watch {0} on {1}", empty: "Nothing here with these filters.",
+    fetching: "Fetching schedule and re-lives…", WC: "World Cup", CH: "World Championships", OG: "Olympic Games",
+    disc: { SP: "Sprint", PU: "Pursuit", IN: "Individual", SI: "Short Individual", MS: "Mass Start", RL: "Relay",
+            MXRL: "Mixed Relay", MXSR: "Single Mixed Relay" },
+    race: (disc, cat) => `${cat === "SM" ? "Men's" : "Women's"} ${disc}`,
+  },
+  de: {
+    all: "Alle", SM: "Männer", SW: "Frauen", MX: "Mixed", onlyVod: "Verfügbar", hideWatched: "Ungesehen", showTitles: "Titel",
+    titlesHint: "Die Sendertitel ganzer Re-Lives sind meist spoilerfrei, aber nicht garantiert",
+    season: "Saison", refresh: "Aktualisieren", refreshing: "Wird aktualisiert…", updated: "Aktualisiert {0}",
+    noVod: "Kein Re-Live gefunden", watched: "Gesehen", markWatched: "Als gesehen markieren", markUnwatched: "Als ungesehen markieren",
+    alsoOn: "auch im {0}", watchOn: "{0} im {1} ansehen", empty: "Keine Rennen für diese Filter.",
+    fetching: "Rennkalender und Re-Lives werden geladen…", WC: "Weltcup", CH: "Weltmeisterschaft", OG: "Olympische Spiele",
+    disc: { SP: "Sprint", PU: "Verfolgung", IN: "Einzel", SI: "Verkürztes Einzel", MS: "Massenstart", RL: "Staffel",
+            MXRL: "Mixed-Staffel", MXSR: "Single-Mixed-Staffel" },
+    race: (disc, cat) => `${disc} der ${cat === "SM" ? "Männer" : "Frauen"}`,
+  },
+};
+const langs = navigator.languages?.length ? navigator.languages : [navigator.language || "en"];
+const LANG = store.get("lang", null) || (langs.find((l) => /^(de|en)\b/i.test(l)) || "en").slice(0, 2).toLowerCase();
+const LOCALE = LANG === "de" ? "de-DE" : langs.find((l) => /^en/i.test(l)) || "en-GB";
+const T = STRINGS[LANG];
+const t = (key, ...args) => T[key].replace(/\{(\d)\}/g, (_, i) => args[i]);
+document.documentElement.lang = LANG;
+document.querySelectorAll("[data-i18n]").forEach((el) => (el.textContent = t(el.dataset.i18n)));
+document.querySelectorAll("[data-i18n-title]").forEach((el) => (el.title = t(el.dataset.i18nTitle)));
+document.querySelectorAll("[data-i18n-aria]").forEach((el) => el.setAttribute("aria-label", t(el.dataset.i18nAria)));
+$("meta").textContent = t("refreshing");
+document.querySelectorAll("[data-lang]").forEach((b) => {
+  b.setAttribute("aria-pressed", b.dataset.lang === LANG);
+  b.addEventListener("click", () => { if (b.dataset.lang !== LANG) { store.set("lang", b.dataset.lang); location.reload(); } });
+});
+
+const raceName = (r) => r.cat === "MX" ? T.disc["MX" + (r.discipline === "SR" ? "SR" : "RL")] : T.race(T.disc[r.discipline] || r.discipline, r.cat);
+const num = new Intl.NumberFormat(LOCALE);
+const distance = (km) => km ? `${km.split("x").map((n) => num.format(+n)).join(" × ")} km` : "";
+const eventType = (id) => T[id.endsWith("CH__") ? "CH" : id.endsWith("OG__") ? "OG" : "WC"];
+const dayFmt = new Intl.DateTimeFormat(LOCALE, { weekday: "short", day: "numeric", month: "short" });
+const timeFmt = new Intl.DateTimeFormat(LOCALE, { hour: "2-digit", minute: "2-digit" });
+const rangeFmt = new Intl.DateTimeFormat(LOCALE, { day: "numeric", month: "short" });
+const seasonLabel = (s) => `20${s.slice(0, 2)}/${s.slice(2)}`;
+// IBU uses IOC country codes; the flag-icons set uses ISO 3166 alpha-2.
+const IOC_ISO = { AUT: "AT", BLR: "BY", BUL: "BG", CAN: "CA", CHN: "CN", CZE: "CZ", EST: "EE", FIN: "FI", FRA: "FR",
+  GER: "DE", ITA: "IT", JPN: "JP", KAZ: "KZ", KOR: "KR", LAT: "LV", LTU: "LT", NOR: "NO", POL: "PL", ROU: "RO",
+  RUS: "RU", SLO: "SI", SUI: "CH", SVK: "SK", SWE: "SE", UKR: "UA", USA: "US" };
+const flag = (nat) => IOC_ISO[nat] ? `<span class="fi fi-${IOC_ISO[nat].toLowerCase()}" title="${esc(nat)}"></span>` : "";
+const dur = (s) => { const m = Math.round(s / 60); return m >= 60 ? `${Math.floor(m / 60)}:${String(m % 60).padStart(2, "0")} h` : `${m} min`; };
+
+/* ---------- generated, spoiler-proof "thumbnails" ---------- */
+function rng(seed) {
+  let h = 2166136261;
+  for (const c of seed) h = Math.imul(h ^ c.charCodeAt(0), 16777619);
+  return () => { h = Math.imul(h ^ (h >>> 15), 2246822507); h = Math.imul(h ^ (h >>> 13), 3266489909); h ^= h >>> 16; return (h >>> 0) / 4294967296; };
+}
+const SKIES = [
+  { top: "#7fb2e5", bottom: "#e9f3fb", far: "#9fb7cf", tree: "#2f4a3f" },   // clear
+  { top: "#f2a07b", bottom: "#fde4d3", far: "#c79a9a", tree: "#3b3a4a" },   // late afternoon
+  { top: "#0f1b33", bottom: "#33507f", far: "#28375a", tree: "#0b1424", night: true }, // floodlights
+  { top: "#aeb8c4", bottom: "#eceff2", far: "#b8c0c9", tree: "#3f4b4f" },   // overcast
+  { top: "#5f8fd1", bottom: "#c7dcf3", far: "#7c98bd", tree: "#24413a" },   // alpine blue
+];
+const BANNERS = ["#e11d48", "#2563eb", "#f59e0b", "#10b981", "#7c3aed", "#0ea5e9", "#f97316"];
+const SUITS = ["#e11d48", "#1d4ed8", "#facc15", "#dc2626", "#0f766e", "#111827", "#f97316", "#7c3aed"];
+
+// A skating biathlete (rifle on the back), facing right, feet at (x, y).
+function skier(x, y, k, suit) {
+  return `<g transform="translate(${x} ${y}) scale(${k})" stroke-linecap="round" fill="none">
+    <path d="M-30 2 L26 -2 M-22 8 L34 4" stroke="#1f2937" stroke-width="3"/>
+    <path d="M-12 4 L0 -20 L8 -4 L18 2" stroke="${suit}" stroke-width="8" stroke-linejoin="round"/>
+    <path d="M0 -20 L16 -42" stroke="${suit}" stroke-width="11"/>
+    <circle cx="21" cy="-49" r="6.5" fill="${suit}" stroke="none"/>
+    <path d="M12 -36 L30 -24 M10 -38 L-4 -26" stroke="${suit}" stroke-width="5"/>
+    <path d="M30 -24 L22 6 M-4 -26 L-16 4" stroke="#374151" stroke-width="1.8"/>
+    <path d="M-2 -44 L24 -26" stroke="#111" stroke-width="4"/>
+  </g>`;
+}
+
+function scene(race) {
+  const r = rng(race.id), pick = (a) => a[Math.floor(r() * a.length)], id = race.id.replace(/\W/g, "");
+  const sky = pick(SKIES), snow = sky.night ? "#c7d3e8" : "#f8fbfd";
+  const kind = { SP: "range", IN: "range", SI: "range", PU: "track", MS: "stadium", RL: "mountain", SR: "mountain" }[race.discipline] || "track";
+  let s = `<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+    <defs><linearGradient id="s${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sky.top}"/><stop offset="1" stop-color="${sky.bottom}"/></linearGradient>
+    <radialGradient id="l${id}"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
+    <rect width="320" height="180" fill="url(#s${id})"/>`;
+  // distant mountains
+  const ridge = (y, amp, color, n) => {
+    let p = `M0 180 L0 ${y}`;
+    for (let i = 1; i <= n; i++) p += ` L${(320 / n) * i - r() * 20} ${y - r() * amp}`;
+    return `<path d="${p} L320 ${y} L320 180Z" fill="${color}"/>`;
+  };
+  s += ridge(kind === "mountain" ? 95 : 105, kind === "mountain" ? 60 : 30, sky.far, 6);
+  if (kind === "mountain") s += ridge(115, 35, sky.tree + "aa", 5);
+  // treeline
+  for (let x = -5; x < 330; x += 7 + r() * 6) {
+    const h = 14 + r() * 20, y = 118 + r() * 4;
+    s += `<path d="M${x} ${y} L${x + h * .32} ${y - h} L${x + h * .64} ${y}Z" fill="${sky.tree}"/>`;
+  }
+  s += `<rect y="118" width="320" height="62" fill="${snow}"/>`;
+  if (kind === "range") {
+    s += `<rect x="20" y="78" width="280" height="54" rx="4" fill="#24332a"/>`;
+    for (let i = 0; i < 5; i++) {
+      const cx = 52 + i * 54;
+      s += `<circle cx="${cx}" cy="105" r="18" fill="#f1f5f9"/><circle cx="${cx}" cy="105" r="13" fill="#0b0b0b"/>`; // always unshot: no fake results
+    }
+    s += `<rect x="0" y="138" width="320" height="6" fill="${pick(BANNERS)}" opacity=".85"/>`;
+  } else if (kind === "stadium") {
+    for (let x = 0; x < 320; x += 40) s += `<rect x="${x}" y="120" width="40" height="12" fill="${pick(BANNERS)}"/>`;
+    for (let i = 0; i < 90; i++) s += `<circle cx="${r() * 320}" cy="${100 + r() * 18}" r="2.4" fill="${pick(BANNERS)}" opacity=".8"/>`;
+  }
+  // athletes: a pack for mass start, a duel for pursuit/relays
+  const n = { stadium: 4, track: 2, mountain: 2 }[kind] || 0, track = sky.night ? "#8ea0c2" : "#d5dee8";
+  if (n) s += `<path d="M-10 168 Q 160 140 330 160" stroke="${track}" stroke-width="10" fill="none" opacity=".7"/>`;
+  for (let i = 0; i < n; i++) {
+    const x = 60 + i * (200 / n) + r() * 30, k = 0.9 + r() * 0.35 + (i === n - 1 ? 0.15 : 0);
+    s += skier(x, 160 - i * 2 + r() * 6, k, pick(SUITS));
+  }
+  if (sky.night) for (let i = 0; i < 3; i++) {
+    const x = 50 + i * 110 + r() * 20;
+    s += `<rect x="${x - 1}" y="40" width="2" height="80" fill="#0b1424"/><circle cx="${x}" cy="40" r="26" fill="url(#l${id})"/>`;
+  } else if (r() > .4) s += `<circle cx="${40 + r() * 240}" cy="${25 + r() * 20}" r="16" fill="#fff8e1" opacity=".85"/>`;
+  return s + "</svg>";
+}
+
+/* ---------- rendering ---------- */
+const icons = {
+  play: `<svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg>`,
+  check: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>`,
+};
+
+function card(r) {
+  const [main, ...more] = r.vods, seen = watched.has(r.id), start = new Date(r.start), name = raceName(r);
+  const status = r.status && !/final|official|unofficial/i.test(r.status) ? ` · ${esc(r.status)}` : "";
+  const inner = `<div class="art">${scene(r)}</div>
+    ${main ? `<span class="badge ch ${main.channel}">${main.channel}</span><span class="badge dur">${dur(main.duration)}</span><span class="play">${icons.play}</span>`
+           : `<span class="badge missing">${t("noVod")}</span>`}
+    ${seen ? `<span class="badge seen">${t("watched")}</span>` : ""}`;
+  return `<article class="card ${seen ? "watched" : ""}">
+    ${main ? `<a class="thumb" href="${esc(main.url)}" target="_blank" rel="noopener" aria-label="${esc(t("watchOn", name, main.channel))}">${inner}</a>`
+           : `<div class="thumb none">${inner}</div>`}
+    <div class="info">
+      <h3>${esc(name)}</h3>
+      <button class="watch" data-id="${r.id}" aria-pressed="${seen}" title="${t(seen ? "markUnwatched" : "markWatched")}">${icons.check}</button>
+      <p class="sub">${[distance(r.km), dayFmt.format(start), timeFmt.format(start)].filter(Boolean).join(" · ")}${status}${more.map((v) => ` · <a href="${esc(v.url)}" target="_blank" rel="noopener">${t("alsoOn", v.channel)}</a>`).join("")}</p>
+      ${r.vods.map((v) => `<p class="title">${v.channel}: ${esc(v.title)}</p>`).join("")}
+    </div>
+  </article>`;
+}
+
+function render() {
+  document.body.classList.toggle("show-titles", prefs.showTitles);
+  document.querySelectorAll("[data-cat]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.cat === prefs.cat));
+  document.querySelectorAll("[data-toggle]").forEach((b) => b.setAttribute("aria-pressed", !!prefs[b.dataset.toggle]));
+
+  const seasons = [...new Set(data.races.map((r) => r.event.season).filter(Boolean))].sort().reverse();
+  const sel = $("season");
+  if (sel.options.length !== seasons.length) {
+    const cur = sel.value;
+    sel.innerHTML = seasons.map((s) => `<option value="${s}">${seasonLabel(s)}</option>`).join("");
+    const want = cur || location.hash.slice(1);
+    if (seasons.includes(want)) sel.value = want;
+  }
+  const races = data.races.filter((r) =>
+    (!sel.value || r.event.season === sel.value) &&
+    (!prefs.cat || r.cat === prefs.cat) &&
+    (!prefs.onlyVod || r.vods.length) &&
+    (!prefs.hideWatched || !watched.has(r.id)));
+
+  const groups = new Map();
+  for (const r of races) {
+    if (!groups.has(r.event.id)) groups.set(r.event.id, { event: r.event, races: [] });
+    groups.get(r.event.id).races.push(r);
+  }
+  $("list").innerHTML = groups.size ? [...groups.values()].map(({ event, races }) => {
+    const dates = races.map((r) => new Date(r.start)), lo = new Date(Math.min(...dates)), hi = new Date(Math.max(...dates));
+    const span = lo.toDateString() === hi.toDateString() ? rangeFmt.format(lo) : `${rangeFmt.format(lo)} – ${rangeFmt.format(hi)}`;
+    return `<section class="event">
+      <div class="event-head"><h2>${flag(event.nat)}${esc(event.name)}</h2><span>${eventType(event.id)} · ${span}</span></div>
+      <div class="grid">${[...races].reverse().map(card).join("")}</div>
+    </section>`;
+  }).join("") : `<div class="empty">${t(data.updated ? "empty" : "fetching")}</div>`;
+}
+
+/* ---------- events ---------- */
+document.querySelector(".filters").addEventListener("click", (e) => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  if ("cat" in b.dataset) prefs.cat = b.dataset.cat;
+  if (b.dataset.toggle) prefs[b.dataset.toggle] = !prefs[b.dataset.toggle];
+  store.set("prefs", prefs);
+  render();
+});
+$("season").addEventListener("change", () => { history.replaceState(null, "", "#" + $("season").value); render(); });
+$("list").addEventListener("click", (e) => {
+  const b = e.target.closest(".watch");
+  if (!b) return;
+  watched.has(b.dataset.id) ? watched.delete(b.dataset.id) : watched.add(b.dataset.id);
+  store.set("watched", [...watched]);
+  render();
+});
+
+async function load() {
+  const res = await fetch("races.json", { cache: "no-store" });  // relative: works under a GitHub Pages subpath
+  data = await res.json();
+  $("meta").textContent = data.updated ? t("updated", timeFmt.format(new Date(data.updated))) : t("refreshing");
+  $("errors").textContent = (data.errors || []).join(" · ");
+  render();
+  if (!data.updated) setTimeout(load, 3000);
+}
+$("refresh").addEventListener("click", async () => {
+  const b = $("refresh");
+  b.disabled = true; b.classList.add("spin");
+  try { await load(); } finally { b.disabled = false; b.classList.remove("spin"); }
+});
+load();
+</script>
+</body>
+</html>

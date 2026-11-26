@@ -1,0 +1,22 @@
+[project]
+name = "winter-vods"
+version = "0.1.0"
+description = "Spoiler-free biathlon re-lives: IBU schedule matched to ARD/ZDF VODs"
+requires-python = ">=3.13"
+dependencies = [
+    "fastapi>=0.165.0",
+    "httpx>=0.29.0",
+    "uvicorn[standard]>=0.54.0",
+]
+
+[project.scripts]
+winter-vods = "winter_vods:main"
+
+[build-system]
+requires = ["uv_build>=0.13.7,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
