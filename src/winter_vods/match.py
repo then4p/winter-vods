@@ -21,7 +21,11 @@ from .vods import Vod
 THRESHOLD = 8
 EXCLUDE = re.compile(r"junior|jugend|\bpara\b|paralympic|sommer|loop[\s-]?one|city[\s-]?biathlon|"
                      r"highlight|zusammenfassung|audiodeskription|gebärdensprache|ibu[\s-]?cup|"
-                     r"biathlon nation|ohne gewehr|team challenge|trailer", re.I)
+                     r"biathlon nation|ohne gewehr|team challenge|trailer|"
+                     # other sports from the Sportschau Wintersport show
+                     r"langlauf|skisprung|skispringen|skiflug|kombin|bob\b|zweierbob|viererbob|monobob|rodel|"
+                     r"skeleton|slalom|abfahrt|super-?g\b|alpin|eisschnell|eiskunst|snowboard|ski-?cross|"
+                     r"freestyle|curling|eishockey", re.I)
 RELIVE = re.compile(r"re-?live|komplett|gesamte|ganze|voller länge", re.I)
 MONTHS = {"januar": 1, "jänner": 1, "februar": 2, "märz": 3, "maerz": 3, "april": 4,
           "oktober": 10, "november": 11, "dezember": 12}

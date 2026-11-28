@@ -20,11 +20,15 @@ class Vod:
     url: str
 
 
-async def ard(client: httpx.AsyncClient, query: str = "biathlon") -> list[Vod]:
+ARD_API = "https://api.ardmediathek.de/page-gateway/widgets/ard"
+# Sportschau's show: biathlon re-lives there don't always say "Biathlon" ("Single-Mixed-Staffel - das Re-Live")
+WINTERSPORT = "Y3JpZDovL3Nwb3J0c2NoYXUuZGUvc3BvcnRzY2hhdS13aW50ZXJzcG9ydA"  # crid://sportschau.de/sportschau-wintersport
+
+
+async def ard(client: httpx.AsyncClient, path: str, max_pages: int = 10, **params) -> list[Vod]:
     out, page = [], 0
-    while page < 5:
-        r = await client.get("https://api.ardmediathek.de/page-gateway/widgets/ard/search/vod",
-                             params={"searchString": query, "pageSize": 200, "pageNumber": page})
+    while page < max_pages:
+        r = await client.get(f"{ARD_API}/{path}", params={**params, "pageSize": 200, "pageNumber": page})
         r.raise_for_status()
         data = r.json()
         out += [Vod("ARD", t.get("longTitle", "").strip(), (t.get("show") or {}).get("title", ""), "",
@@ -51,9 +55,11 @@ async def mediathekviewweb(client: httpx.AsyncClient, query: str = "biathlon") -
 
 async def fetch_all(client: httpx.AsyncClient) -> tuple[list[Vod], list[str]]:
     """Query all sources. ARD's own API wins over MediathekViewWeb's copy of the same video."""
-    results = await asyncio.gather(ard(client), mediathekviewweb(client), return_exceptions=True)
+    results = await asyncio.gather(ard(client, "search/vod", searchString="biathlon"),
+                                   ard(client, f"asset/{WINTERSPORT}"),
+                                   mediathekviewweb(client), return_exceptions=True)
     vods, errors, seen = [], [], set()
-    for name, res in zip(("ARD Mediathek", "MediathekViewWeb"), results):
+    for name, res in zip(("ARD Mediathek", "ARD Sportschau Wintersport", "MediathekViewWeb"), results):
         if isinstance(res, Exception):
             errors.append(f"{name} unavailable: {res!r}")
             continue

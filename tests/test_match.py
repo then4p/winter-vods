@@ -68,3 +68,15 @@ def test_ard_page_stamped_hours_before_start():
     m = vod("Biathlon in Östersund - die Staffel der Männer im Re-Live", "2025-11-29T11:24:00+00:00", 87)
     w = vod("Biathlon in Östersund - die Staffel der Frauen im Re-Live", "2025-11-29T11:24:00+00:00", 76)
     assert ids(match([men, women], [m, w])) == {men["RaceId"]: [m.title], women["RaceId"]: [w.title]}
+
+
+def test_sportschau_titles_without_biathlon():
+    sr_race = race("BT2627SWRLCP01MXSR", "2026-11-28T12:10:00Z", "Single Mixed Relay", "Kontiolahti", 2)
+    rl_race = race("BT2627SWRLCP01MXRL", "2026-11-28T14:15:00Z", "Mixed Relay", "Kontiolahti", 2)
+    sr = vod("Single-Mixed-Staffel - das Re-Live", "2026-11-28T12:10:00+00:00", 47)
+    rl = vod("Die Mixed-Staffel in Kontiolahti im Re-Live", "2026-11-28T14:34:00+00:00", 70)
+    other = [vod("Der Langlauf der Nordischen Kombinierer in Ruka - das Re-Live", "2026-11-28T13:30:00+00:00", 38),
+             vod("Mixed-Staffel im Langlauf - das Re-Live", "2026-11-28T13:00:00+00:00", 60),
+             vod("Skispringen der Männer in Ruka - 2. Durchgang im Re-Live", "2026-11-28T16:39:00+00:00", 37)]
+    assert ids(match([sr_race, rl_race], [sr, rl, *other])) == {
+        sr_race["RaceId"]: [sr.title], rl_race["RaceId"]: [rl.title]}
