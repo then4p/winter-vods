@@ -3170,5 +3170,110 @@
  "BT2425SWRLOG__MXSR": null,
  "BT2425SWRLOG__SMRL": null,
  "BT2425SWRLOG__SWRL": null,
- "BT2425SWRLOG__MXRL": null
+ "BT2425SWRLOG__MXRL": null,
+ "BT2627SWRLCP01SMIN": {
+  "RaceId": "BT2627SWRLCP01SMIN",
+  "km": "20",
+  "catId": "SM",
+  "DisciplineId": "IN",
+  "StatusText": "Final",
+  "StartTime": "2026-11-26T15:15:00Z",
+  "Description": "Men 20 km Individual",
+  "Location": "Biathlon Stadium Kontiolahti",
+  "LocalUTCOffset": 2,
+  "Event": {
+   "EventId": "BT2627SWRLCP01",
+   "SeasonId": "2627",
+   "StartDate": "2026-11-23T12:00:00Z",
+   "EndDate": "2026-11-29T12:00:00Z",
+   "Description": "LaVita IBU World Cup Biathlon",
+   "ShortDescription": "Kontiolahti",
+   "Organizer": "Kontiolahti",
+   "Nat": "FIN"
+  }
+ },
+ "BT2627SWRLCP01SMSP": {
+  "RaceId": "BT2627SWRLCP01SMSP",
+  "km": "10",
+  "catId": "SM",
+  "DisciplineId": "SP",
+  "StatusText": "Final",
+  "StartTime": "2026-11-29T12:00:00Z",
+  "Description": "Men 10 km Sprint",
+  "Location": "Biathlon Stadium Kontiolahti",
+  "LocalUTCOffset": 2,
+  "Event": {
+   "EventId": "BT2627SWRLCP01",
+   "SeasonId": "2627",
+   "StartDate": "2026-11-23T12:00:00Z",
+   "EndDate": "2026-11-29T12:00:00Z",
+   "Description": "LaVita IBU World Cup Biathlon",
+   "ShortDescription": "Kontiolahti",
+   "Organizer": "Kontiolahti",
+   "Nat": "FIN"
+  }
+ },
+ "BT2627SWRLCP01SWIN": {
+  "RaceId": "BT2627SWRLCP01SWIN",
+  "km": "15",
+  "catId": "SW",
+  "DisciplineId": "IN",
+  "StatusText": "Final",
+  "StartTime": "2026-11-27T15:15:00Z",
+  "Description": "Women 15 km Individual",
+  "Location": "Biathlon Stadium Kontiolahti",
+  "LocalUTCOffset": 2,
+  "Event": {
+   "EventId": "BT2627SWRLCP01",
+   "SeasonId": "2627",
+   "StartDate": "2026-11-23T12:00:00Z",
+   "EndDate": "2026-11-29T12:00:00Z",
+   "Description": "LaVita IBU World Cup Biathlon",
+   "ShortDescription": "Kontiolahti",
+   "Organizer": "Kontiolahti",
+   "Nat": "FIN"
+  }
+ },
+ "BT2627SWRLCP01MXRL": {
+  "RaceId": "BT2627SWRLCP01MXRL",
+  "km": "4x6",
+  "catId": "MX",
+  "DisciplineId": "RL",
+  "StatusText": "Final",
+  "StartTime": "2026-11-28T14:15:00Z",
+  "Description": "4x6 Mixed Relay",
+  "Location": "Biathlon Stadium Kontiolahti",
+  "LocalUTCOffset": 2,
+  "Event": {
+   "EventId": "BT2627SWRLCP01",
+   "SeasonId": "2627",
+   "StartDate": "2026-11-23T12:00:00Z",
+   "EndDate": "2026-11-29T12:00:00Z",
+   "Description": "LaVita IBU World Cup Biathlon",
+   "ShortDescription": "Kontiolahti",
+   "Organizer": "Kontiolahti",
+   "Nat": "FIN"
+  }
+ },
+ "BT2627SWRLCP01MXSR": {
+  "RaceId": "BT2627SWRLCP01MXSR",
+  "km": "",
+  "catId": "MX",
+  "DisciplineId": "SR",
+  "StatusText": "Final",
+  "StartTime": "2026-11-28T12:10:00Z",
+  "Description": "Single Mixed Relay",
+  "Location": "Biathlon Stadium Kontiolahti",
+  "LocalUTCOffset": 2,
+  "Event": {
+   "EventId": "BT2627SWRLCP01",
+   "SeasonId": "2627",
+   "StartDate": "2026-11-23T12:00:00Z",
+   "EndDate": "2026-11-29T12:00:00Z",
+   "Description": "LaVita IBU World Cup Biathlon",
+   "ShortDescription": "Kontiolahti",
+   "Organizer": "Kontiolahti",
+   "Nat": "FIN"
+  }
+ }
 }
