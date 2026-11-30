@@ -3275,5 +3275,26 @@
    "Organizer": "Kontiolahti",
    "Nat": "FIN"
   }
+ },
+ "BT2627SWRLCP01SWSP": {
+  "RaceId": "BT2627SWRLCP01SWSP",
+  "km": "7.5",
+  "catId": "SW",
+  "DisciplineId": "SP",
+  "StatusText": "Final",
+  "StartTime": "2026-11-29T15:15:00Z",
+  "Description": "Women 7.5 km Sprint",
+  "Location": "Biathlon Stadium Kontiolahti",
+  "LocalUTCOffset": 2,
+  "Event": {
+   "EventId": "BT2627SWRLCP01",
+   "SeasonId": "2627",
+   "StartDate": "2026-11-23T12:00:00Z",
+   "EndDate": "2026-11-29T12:00:00Z",
+   "Description": "LaVita IBU World Cup Biathlon",
+   "ShortDescription": "Kontiolahti",
+   "Organizer": "Kontiolahti",
+   "Nat": "FIN"
+  }
  }
 }
