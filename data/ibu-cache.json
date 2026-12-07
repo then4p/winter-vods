@@ -3409,5 +3409,26 @@
    "Organizer": "Hochfilzen",
    "Nat": "AUT"
   }
+ },
+ "BT2627SWRLCP02SMRL": {
+  "RaceId": "BT2627SWRLCP02SMRL",
+  "km": "4x7.5",
+  "catId": "SM",
+  "DisciplineId": "RL",
+  "StatusText": "Final",
+  "StartTime": "2026-12-06T13:15:00Z",
+  "Description": "Men 4x7.5 km Relay",
+  "Location": "Biathlon Stadium Hochfilzen",
+  "LocalUTCOffset": 1,
+  "Event": {
+   "EventId": "BT2627SWRLCP02",
+   "SeasonId": "2627",
+   "StartDate": "2026-11-30T12:00:00Z",
+   "EndDate": "2026-12-06T12:00:00Z",
+   "Description": "LaVita IBU World Cup Biathlon",
+   "ShortDescription": "Hochfilzen",
+   "Organizer": "Hochfilzen",
+   "Nat": "AUT"
+  }
  }
 }
