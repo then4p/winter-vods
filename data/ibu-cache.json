@@ -3304,5 +3304,110 @@
  "BT2627SWRLCP01SMMS": null,
  "BT2627SWRLCP01SWMS": null,
  "BT2627SWRLCP01SMRL": null,
- "BT2627SWRLCP01SWRL": null
+ "BT2627SWRLCP01SWRL": null,
+ "BT2627SWRLCP02SWSP": {
+  "RaceId": "BT2627SWRLCP02SWSP",
+  "km": "7.5",
+  "catId": "SW",
+  "DisciplineId": "SP",
+  "StatusText": "Final",
+  "StartTime": "2026-12-04T10:25:00Z",
+  "Description": "Women 7.5 km Sprint",
+  "Location": "Biathlon Stadium Hochfilzen",
+  "LocalUTCOffset": 1,
+  "Event": {
+   "EventId": "BT2627SWRLCP02",
+   "SeasonId": "2627",
+   "StartDate": "2026-11-30T12:00:00Z",
+   "EndDate": "2026-12-06T12:00:00Z",
+   "Description": "LaVita IBU World Cup Biathlon",
+   "ShortDescription": "Hochfilzen",
+   "Organizer": "Hochfilzen",
+   "Nat": "AUT"
+  }
+ },
+ "BT2627SWRLCP02SMSP": {
+  "RaceId": "BT2627SWRLCP02SMSP",
+  "km": "10",
+  "catId": "SM",
+  "DisciplineId": "SP",
+  "StatusText": "Final",
+  "StartTime": "2026-12-04T13:15:00Z",
+  "Description": "Men 10 km Sprint",
+  "Location": "Biathlon Stadium Hochfilzen",
+  "LocalUTCOffset": 1,
+  "Event": {
+   "EventId": "BT2627SWRLCP02",
+   "SeasonId": "2627",
+   "StartDate": "2026-11-30T12:00:00Z",
+   "EndDate": "2026-12-06T12:00:00Z",
+   "Description": "LaVita IBU World Cup Biathlon",
+   "ShortDescription": "Hochfilzen",
+   "Organizer": "Hochfilzen",
+   "Nat": "AUT"
+  }
+ },
+ "BT2627SWRLCP02SMPU": {
+  "RaceId": "BT2627SWRLCP02SMPU",
+  "km": "12.5",
+  "catId": "SM",
+  "DisciplineId": "PU",
+  "StatusText": "Final",
+  "StartTime": "2026-12-05T13:30:00Z",
+  "Description": "Men 12.5 km Pursuit",
+  "Location": "Biathlon Stadium Hochfilzen",
+  "LocalUTCOffset": 1,
+  "Event": {
+   "EventId": "BT2627SWRLCP02",
+   "SeasonId": "2627",
+   "StartDate": "2026-11-30T12:00:00Z",
+   "EndDate": "2026-12-06T12:00:00Z",
+   "Description": "LaVita IBU World Cup Biathlon",
+   "ShortDescription": "Hochfilzen",
+   "Organizer": "Hochfilzen",
+   "Nat": "AUT"
+  }
+ },
+ "BT2627SWRLCP02SWPU": {
+  "RaceId": "BT2627SWRLCP02SWPU",
+  "km": "10",
+  "catId": "SW",
+  "DisciplineId": "PU",
+  "StatusText": "Final",
+  "StartTime": "2026-12-05T11:15:00Z",
+  "Description": "Women 10 km Pursuit",
+  "Location": "Biathlon Stadium Hochfilzen",
+  "LocalUTCOffset": 1,
+  "Event": {
+   "EventId": "BT2627SWRLCP02",
+   "SeasonId": "2627",
+   "StartDate": "2026-11-30T12:00:00Z",
+   "EndDate": "2026-12-06T12:00:00Z",
+   "Description": "LaVita IBU World Cup Biathlon",
+   "ShortDescription": "Hochfilzen",
+   "Organizer": "Hochfilzen",
+   "Nat": "AUT"
+  }
+ },
+ "BT2627SWRLCP02SWRL": {
+  "RaceId": "BT2627SWRLCP02SWRL",
+  "km": "4x6",
+  "catId": "SW",
+  "DisciplineId": "RL",
+  "StatusText": "Final",
+  "StartTime": "2026-12-06T10:30:00Z",
+  "Description": "Women 4x6 km Relay",
+  "Location": "Biathlon Stadium Hochfilzen",
+  "LocalUTCOffset": 1,
+  "Event": {
+   "EventId": "BT2627SWRLCP02",
+   "SeasonId": "2627",
+   "StartDate": "2026-11-30T12:00:00Z",
+   "EndDate": "2026-12-06T12:00:00Z",
+   "Description": "LaVita IBU World Cup Biathlon",
+   "ShortDescription": "Hochfilzen",
+   "Organizer": "Hochfilzen",
+   "Nat": "AUT"
+  }
+ }
 }
