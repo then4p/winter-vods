@@ -3438,5 +3438,131 @@
  "BT2627SWRLCP02SWIN": null,
  "BT2627SWRLCP02MXRL": null,
  "BT2627SWRLCP02SWSI": null,
- "BT2627SWRLCP02MXSR": null
+ "BT2627SWRLCP02MXSR": null,
+ "BT2627SWRLCP03SMSP": {
+  "RaceId": "BT2627SWRLCP03SMSP",
+  "km": "10",
+  "catId": "SM",
+  "DisciplineId": "SP",
+  "StatusText": "Final",
+  "StartTime": "2026-12-11T13:15:00Z",
+  "Description": "Men 10 km Sprint",
+  "Location": "Biathlon stadium \u00ab Sylvie Becaert \u00bb",
+  "LocalUTCOffset": 1,
+  "Event": {
+   "EventId": "BT2627SWRLCP03",
+   "SeasonId": "2627",
+   "StartDate": "2026-12-07T12:00:00Z",
+   "EndDate": "2026-12-13T12:00:00Z",
+   "Description": "LaVita IBU World Cup Biathlon",
+   "ShortDescription": "Le Grand Bornand",
+   "Organizer": "Le Grand Bornand",
+   "Nat": "FRA"
+  }
+ },
+ "BT2627SWRLCP03SWSP": {
+  "RaceId": "BT2627SWRLCP03SWSP",
+  "km": "7.5",
+  "catId": "SW",
+  "DisciplineId": "SP",
+  "StatusText": "Final",
+  "StartTime": "2026-12-10T13:15:00Z",
+  "Description": "Women 7.5 km Sprint",
+  "Location": "Biathlon stadium \u00ab Sylvie Becaert \u00bb",
+  "LocalUTCOffset": 1,
+  "Event": {
+   "EventId": "BT2627SWRLCP03",
+   "SeasonId": "2627",
+   "StartDate": "2026-12-07T12:00:00Z",
+   "EndDate": "2026-12-13T12:00:00Z",
+   "Description": "LaVita IBU World Cup Biathlon",
+   "ShortDescription": "Le Grand Bornand",
+   "Organizer": "Le Grand Bornand",
+   "Nat": "FRA"
+  }
+ },
+ "BT2627SWRLCP03SMPU": {
+  "RaceId": "BT2627SWRLCP03SMPU",
+  "km": "12.5",
+  "catId": "SM",
+  "DisciplineId": "PU",
+  "StatusText": "Final",
+  "StartTime": "2026-12-12T13:45:00Z",
+  "Description": "Men 12.5 km Pursuit",
+  "Location": "Biathlon stadium \u00ab Sylvie Becaert \u00bb",
+  "LocalUTCOffset": 1,
+  "Event": {
+   "EventId": "BT2627SWRLCP03",
+   "SeasonId": "2627",
+   "StartDate": "2026-12-07T12:00:00Z",
+   "EndDate": "2026-12-13T12:00:00Z",
+   "Description": "LaVita IBU World Cup Biathlon",
+   "ShortDescription": "Le Grand Bornand",
+   "Organizer": "Le Grand Bornand",
+   "Nat": "FRA"
+  }
+ },
+ "BT2627SWRLCP03SWPU": {
+  "RaceId": "BT2627SWRLCP03SWPU",
+  "km": "10",
+  "catId": "SW",
+  "DisciplineId": "PU",
+  "StatusText": "Final",
+  "StartTime": "2026-12-12T11:15:00Z",
+  "Description": "Women 10 km Pursuit",
+  "Location": "Biathlon stadium \u00ab Sylvie Becaert \u00bb",
+  "LocalUTCOffset": 1,
+  "Event": {
+   "EventId": "BT2627SWRLCP03",
+   "SeasonId": "2627",
+   "StartDate": "2026-12-07T12:00:00Z",
+   "EndDate": "2026-12-13T12:00:00Z",
+   "Description": "LaVita IBU World Cup Biathlon",
+   "ShortDescription": "Le Grand Bornand",
+   "Organizer": "Le Grand Bornand",
+   "Nat": "FRA"
+  }
+ },
+ "BT2627SWRLCP03SMMS": {
+  "RaceId": "BT2627SWRLCP03SMMS",
+  "km": "15",
+  "catId": "SM",
+  "DisciplineId": "MS",
+  "StatusText": "Final",
+  "StartTime": "2026-12-13T13:45:00Z",
+  "Description": "Men 15 km Mass Start",
+  "Location": "Biathlon stadium \u00ab Sylvie Becaert \u00bb",
+  "LocalUTCOffset": 1,
+  "Event": {
+   "EventId": "BT2627SWRLCP03",
+   "SeasonId": "2627",
+   "StartDate": "2026-12-07T12:00:00Z",
+   "EndDate": "2026-12-13T12:00:00Z",
+   "Description": "LaVita IBU World Cup Biathlon",
+   "ShortDescription": "Le Grand Bornand",
+   "Organizer": "Le Grand Bornand",
+   "Nat": "FRA"
+  }
+ },
+ "BT2627SWRLCP03SWMS": {
+  "RaceId": "BT2627SWRLCP03SWMS",
+  "km": "12.5",
+  "catId": "SW",
+  "DisciplineId": "MS",
+  "StatusText": "Final",
+  "StartTime": "2026-12-13T11:15:00Z",
+  "Description": "Women 12.5 km Mass Start",
+  "Location": "Biathlon stadium \u00ab Sylvie Becaert \u00bb",
+  "LocalUTCOffset": 1,
+  "Event": {
+   "EventId": "BT2627SWRLCP03",
+   "SeasonId": "2627",
+   "StartDate": "2026-12-07T12:00:00Z",
+   "EndDate": "2026-12-13T12:00:00Z",
+   "Description": "LaVita IBU World Cup Biathlon",
+   "ShortDescription": "Le Grand Bornand",
+   "Organizer": "Le Grand Bornand",
+   "Nat": "FRA"
+  }
+ }
 }
