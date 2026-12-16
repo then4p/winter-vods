@@ -9,8 +9,8 @@ def race(rid, start, desc, venue, offset=1):
             "Description": desc, "LocalUTCOffset": offset, "Event": {"ShortDescription": venue}}
 
 
-def vod(title, aired, minutes=90, channel="ARD", description=""):
-    return Vod(channel, title, "", description, datetime.fromisoformat(aired), minutes * 60, "u")
+def vod(title, aired, minutes=90, channel="ARD", description="", topic=""):
+    return Vod(channel, title, topic, description, datetime.fromisoformat(aired), minutes * 60, "u")
 
 
 KON_SMIN = race("BT2627SWRLCP01SMIN", "2026-11-26T15:15:00Z", "Men 20 km Individual", "Kontiolahti", 2)
@@ -55,6 +55,19 @@ def test_relay_types_and_exclusions():
     ]
     assert ids(match([OST_MXSR, OST_MXRL], [sr, rl, *junk])) == {
         OST_MXSR["RaceId"]: [sr.title], OST_MXRL["RaceId"]: [rl.title]}
+
+
+HOC_SWSP = race("BT2627SWRLCP02SWSP", "2026-12-04T10:25:00Z", "Women 7.5 km Sprint", "Hochfilzen")
+
+
+def test_zdf_relive_under_highlight_topic_matches():
+    # ZDF files full re-lives under the show "Wintersport - Highlight-Videos"
+    topic = "Wintersport - Highlight-Videos"
+    relive = vod("Biathlon: 7,5km-Sprint der Frauen vom 4. Dezember - Wintersport 2026/27 (S02/E70)",
+                 "2026-12-04T09:39:00+00:00", 84, "ZDF", topic=topic)
+    clip = vod("Biathlon: Sprint der Frauen vom 4. Dezember | Highlights", "2026-12-04T12:00:00+00:00",
+               25, "ZDF", topic=topic)
+    assert ids(match([HOC_SWSP], [clip, relive])) == {HOC_SWSP["RaceId"]: [relive.title]}
 
 
 def test_vod_published_before_race_is_ignored():
